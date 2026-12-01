@@ -1,0 +1,8 @@
+{{- /* Page title: front matter `title`, else the folder (or file) name made readable. */ -}}
+{{- $title := .Title -}}
+{{- if not $title -}}
+  {{- with .File -}}
+    {{- $title = .ContentBaseName | humanize | title -}}
+  {{- end -}}
+{{- end -}}
+{{- return $title -}}

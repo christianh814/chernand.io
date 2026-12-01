@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{ partial "blog/style.html" . }}
+<section class="w-full px-3">
+  <p class="mb-0"><a href="{{ `/` | relURL }}"><i class="fas fa-arrow-left"></i> Home</a></p>
+  <h1 class="mt-4">{{ .Title }}</h1>
+  {{ with .Content }}<div>{{ . }}</div>{{ end }}
+
+  {{ $paginator := .Paginate .RegularPages }}
+  {{ range $paginator.Pages }}
+  <article class="post-list-item">
+    <h2><a href="{{ .RelPermalink }}">{{ partial "blog/title.html" . }}</a></h2>
+    {{ if not .Date.IsZero }}
+    <p class="post-meta"><time datetime="{{ .Date.Format `2006-01-02` }}">{{ .Date | time.Format ":date_long" }}</time></p>
+    {{ end }}
+    {{ with partial "blog/description.html" . }}<p>{{ . }}</p>{{ end }}
+  </article>
+  {{ else }}
+  <p class="mt-6"><em>No posts yet.</em></p>
+  {{ end }}
+
+  {{ if gt $paginator.TotalPages 1 }}
+  <nav class="pager" aria-label="Pagination">
+    <span>{{ with $paginator.Prev }}<a href="{{ .URL }}"><i class="fas fa-arrow-left"></i> Newer posts</a>{{ end }}</span>
+    <span class="post-meta">Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
+    <span>{{ with $paginator.Next }}<a href="{{ .URL }}">Older posts <i class="fas fa-arrow-right"></i></a>{{ end }}</span>
+  </nav>
+  {{ end }}
+
+  {{- partial "footer.html" . -}}
+</section>
+{{ end }}

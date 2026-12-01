@@ -2,12 +2,15 @@ baseURL = 'https://chernand.io'
 languageCode = 'en-us'
 title = 'Christian Hernandez'
 theme = "sada"
-publishDir = "docs"
 disableKinds = ["taxonomy"]
 
 [caches]
   [caches.images]
     dir = ':cacheDir/images'
+
+# Posts per page on /blog/ (older posts go to /blog/page/2/ and so on)
+[pagination]
+  pagerSize = 10
 
 [params]
     name = "All About Christian Hernandez"

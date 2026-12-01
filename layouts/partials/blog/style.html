@@ -1,0 +1,80 @@
+{{- /*
+  Blog-only styles. The theme ships a prebuilt, purged Tailwind stylesheet whose
+  typography is tuned for the one-page resume (no paragraph spacing, no h2 top
+  margin), so the reading rhythm for posts is restored here.
+*/ -}}
+<style>
+  .prose .post-meta {
+    margin: 0;
+    color: #6b7280;
+    font-size: 0.875rem;
+  }
+  html.dark .prose .post-meta {
+    color: #9ca3af;
+  }
+
+  /* Post list (/blog/) */
+  .prose .post-list-item {
+    margin-top: 2rem;
+  }
+  .prose .post-list-item h2 {
+    margin: 0;
+  }
+  .prose .post-list-item p {
+    margin-top: 0.25rem;
+  }
+  .prose .pager {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+  .prose .pager > :last-child {
+    text-align: right;
+  }
+
+  /* Single post */
+  .prose .post-header {
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+  }
+  .prose .post-header h1 {
+    margin-bottom: 0.5rem;
+  }
+  .prose .post-body p {
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
+    line-height: 1.75;
+  }
+  .prose .post-body li p {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+  }
+  .prose .post-body h2 {
+    margin-top: 2em;
+    margin-bottom: 0.75em;
+  }
+  .prose .post-body code::after {
+    content: "";
+  }
+  .prose .post-body :not(pre) > code {
+    padding: 0.1em 0.35em;
+    border-radius: 0.25rem;
+    background-color: #e5e7eb;
+    font-weight: 500;
+  }
+  html.dark .prose .post-body :not(pre) > code {
+    background-color: #374151;
+  }
+  html.dark .prose .post-body th,
+  html.dark .prose .post-body li {
+    color: #e5e7eb;
+  }
+  html.dark .prose .post-body blockquote,
+  html.dark .prose .post-body thead,
+  html.dark .prose .post-body tbody tr,
+  html.dark .prose .post-body hr {
+    border-color: #4b5563;
+  }
+</style>

@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{ partial "blog/style.html" . }}
+<section class="w-full px-3">
+  {{ with .Parent }}
+  <p class="mb-0"><a href="{{ .RelPermalink }}"><i class="fas fa-arrow-left"></i> {{ .Title }}</a></p>
+  {{ end }}
+
+  <article>
+    <header class="post-header">
+      <h1>{{ partial "blog/title.html" . }}</h1>
+      {{ if not .Date.IsZero }}
+      <p class="post-meta"><time datetime="{{ .Date.Format `2006-01-02` }}">{{ .Date | time.Format ":date_long" }}</time></p>
+      {{ end }}
+    </header>
+    <div class="post-body">{{ .Content }}</div>
+  </article>
+
+  {{- partial "footer.html" . -}}
+</section>
+{{ end }}

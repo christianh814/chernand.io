@@ -1,0 +1,55 @@
+{{- /*
+  Overrides themes/sada/layouts/partials/head.html so every page gets its own
+  title, description and social preview tags instead of the site-wide ones.
+*/ -}}
+{{- $siteTitle := .Site.Params.title -}}
+{{- $pageTitle := partial "blog/title.html" . -}}
+{{- $title := $siteTitle -}}
+{{- $description := .Site.Params.description -}}
+{{- if not .IsHome -}}
+  {{- with $pageTitle }}{{ $title = printf "%s | %s" . $siteTitle }}{{ end -}}
+  {{- with partial "blog/description.html" . }}{{ $description = . }}{{ end -}}
+{{- end -}}
+{{- $isPost := and .IsPage (eq .Section "blog") -}}
+
+{{- /* Preview image: front matter `image` (a file in the post folder), else the profile photo. */ -}}
+{{- $image := "" -}}
+{{- with .Params.image }}{{ with $.Resources.Get . }}{{ $image = .Permalink }}{{ end }}{{ end -}}
+{{- $card := cond (ne $image "") "summary_large_image" "summary" -}}
+{{- if not $image }}{{ with .Site.Params.profile.photo }}{{ $image = . | absURL }}{{ end }}{{ end -}}
+<head>
+  <title>{{ $title }}</title>
+
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta name="description" content="{{ $description }}" />
+  <meta name="author" content="{{ .Site.Params.author }}" />
+  <link rel="canonical" href="{{ .Permalink }}" />
+
+  <meta property="og:site_name" content="{{ $siteTitle }}" />
+  <meta property="og:title" content="{{ or $pageTitle $siteTitle }}" />
+  <meta property="og:description" content="{{ $description }}" />
+  <meta property="og:type" content="{{ cond $isPost `article` `website` }}" />
+  <meta property="og:url" content="{{ .Permalink }}" />
+  {{- with $image }}
+  <meta property="og:image" content="{{ . }}" />
+  {{- end }}
+  {{- if and $isPost (not .Date.IsZero) }}
+  <meta property="article:published_time" content="{{ .Date.Format `2006-01-02T15:04:05Z07:00` }}" />
+  {{- end }}
+  <meta name="twitter:card" content="{{ $card }}" />
+  {{ range .AlternativeOutputFormats -}}
+  {{ printf `<link rel=%q type=%q href=%q title=%q />` .Rel .MediaType.Type .Permalink $siteTitle | safeHTML }}
+  {{ end }}
+  {{ partial "linkCSS" . }}
+  <link
+    rel="stylesheet"
+    href="https://use.fontawesome.com/releases/v5.5.0/css/all.css"
+    integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU"
+    crossorigin="anonymous"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.rawgit.com/jpswalsh/academicons/master/css/academicons.min.css"
+  />
+</head>

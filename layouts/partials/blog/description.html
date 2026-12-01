@@ -1,0 +1,7 @@
+{{- /* Page description: front matter `description`, else the start of the content as plain text. */ -}}
+{{- $description := .Description -}}
+{{- if not $description -}}
+  {{- /* safeHTML stops truncate from escaping entities a second time; htmlUnescape then yields plain text. */ -}}
+  {{- $description = .Summary | plainify | safeHTML | truncate 160 | htmlUnescape -}}
+{{- end -}}
+{{- return (replaceRE `\s+` " " $description | strings.TrimSpace) -}}
