@@ -1,5 +1,5 @@
 baseURL = 'https://chernand.io'
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'Christian Hernandez'
 theme = "sada"
 disableKinds = ["taxonomy"]
