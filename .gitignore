@@ -1,3 +1,4 @@
 # Hugo build output (built and deployed by .github/workflows/hugo.yml)
 public/
 resources/_gen/
+.hugo_build.lock
